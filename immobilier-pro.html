@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MAROC LUXE — Villas & Maisons de Luxe au Maroc</title>
+  <meta name="description" content="Découvrez plus de 12 propriétés d'exception au Maroc. Villas, maisons et riads de luxe à Casablanca, Marrakech, Rabat."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#faf8f4;--cream2:#f2ede4;--bg:#0d0b09;--bg2:#141210;
+  --gold:#b8945a;--gold2:#d4a96a;--gold-dim:rgba(184,148,90,0.1);
+  --gold-border:rgba(184,148,90,0.25);--text:#1a1714;--text-inv:#f5f2ec;
+  --muted:#8a8278;--muted-inv:#9a9088;--border:#e8e2d8;
+  --font-serif:'Cormorant Garamond',serif;--font-sans:'Jost',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font-family:var(--font-sans);font-weight:300;line-height:1.7;overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+#cur{position:fixed;top:0;left:0;z-index:9999;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s}
+#cur-r{position:fixed;top:0;left:0;z-index:9998;width:36px;height:36px;border:1px solid rgba(184,148,90,0.5);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:24px 64px;transition:all .5s}
+nav.scrolled{background:rgba(250,248,244,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:16px 64px}
+.logo{font-family:var(--font-serif);font-size:1.3rem;font-weight:600;letter-spacing:.15em;color:var(--text-inv);text-decoration:none;transition:color .4s}
+nav.scrolled .logo{color:var(--text)}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{color:rgba(245,242,236,0.7);text-decoration:none;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;transition:color .3s;cursor:none}
+nav.scrolled .nav-links a{color:var(--muted)}
+.nav-links a:hover,.nav-links a:hover{color:var(--gold)!important}
+.nav-btn{background:var(--gold);color:#fff;border:none;padding:10px 26px;font-family:var(--font-sans);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;cursor:none;border-radius:2px;transition:all .3s}
+.nav-btn:hover{background:var(--gold2)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:1px;background:var(--text-inv);transition:background .3s}
+nav.scrolled .hamburger span{background:var(--text)}
+.mob-menu{position:fixed;inset:0;z-index:190;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transform:translateX(100%);transition:transform .45s cubic-bezier(.77,0,.18,1)}
+.mob-menu.open{transform:translateX(0)}
+.mob-menu a{font-family:var(--font-serif);font-size:2rem;color:var(--text-inv);text-decoration:none;transition:color .2s;cursor:none}
+.mob-menu a:hover{color:var(--gold)}
+
+/* HERO */
+#home{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 64px 100px;overflow:hidden}
+.hero-scene{position:absolute;inset:0;background:linear-gradient(160deg,#1c1408 0%,#2a1c0c 30%,#0d0b09 70%,#080806 100%);overflow:hidden}
+.hero-scene::before{content:'';position:absolute;width:800px;height:800px;top:-200px;right:-100px;background:radial-gradient(ellipse,rgba(184,148,90,0.1) 0%,transparent 70%);border-radius:50%}
+.hero-scene::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(255,255,255,0.015) 80px),repeating-linear-gradient(transparent,transparent 79px,rgba(255,255,255,0.015) 80px)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,11,9,0.2) 0%,rgba(13,11,9,0.75) 70%,rgba(13,11,9,0.95) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;animation:hIn 1.2s ease both}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
+.eline{width:36px;height:1px;background:var(--gold)}
+.hero-title{font-family:var(--font-serif);font-size:clamp(3rem,8vw,7rem);font-weight:300;line-height:1;color:var(--text-inv);letter-spacing:-.01em;margin-bottom:20px}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:.9rem;color:rgba(245,242,236,0.55);max-width:460px;margin:0 auto 40px}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:#fff;border:none;padding:15px 40px;font-family:var(--font-sans);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;cursor:none;border-radius:2px;transition:all .3s}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(184,148,90,0.3)}
+.btn-ghost{background:transparent;color:var(--text-inv);border:1px solid rgba(245,242,236,0.25);padding:15px 40px;font-family:var(--font-sans);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;cursor:none;border-radius:2px;transition:all .3s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-scroll-ind{position:absolute;bottom:32px;right:64px;z-index:2;display:flex;align-items:center;gap:10px;color:rgba(245,242,236,0.35);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase}
+.sv{width:1px;height:52px;background:linear-gradient(to bottom,var(--gold),transparent);animation:sd 2s infinite}
+@keyframes sd{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes hIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* SEARCH */
+.search-bar{background:#fff;border-top:2px solid var(--gold);box-shadow:0 -2px 30px rgba(0,0,0,0.06);padding:28px 64px;display:flex;gap:0;align-items:center;position:relative;z-index:10}
+.sf{flex:1;padding:0 22px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:3px}
+.sf:last-of-type{border-right:none}
+.sf-lbl{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.sf select,.sf input{border:none;outline:none;font-family:var(--font-sans);font-size:.88rem;color:var(--text);background:transparent;cursor:none;padding:3px 0}
+.search-go{background:var(--gold);color:#fff;border:none;padding:14px 28px;font-family:var(--font-sans);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;cursor:none;border-radius:2px;transition:all .3s;white-space:nowrap;margin-left:20px}
+.search-go:hover{background:var(--gold2)}
+
+/* FILTER TABS */
+.filter-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0 64px;background:var(--cream)}
+.ftab{padding:16px 24px;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);cursor:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .3s;background:none;border-top:none;border-left:none;border-right:none;font-family:var(--font-sans)}
+.ftab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.ftab:hover{color:var(--text)}
+
+/* PROPERTIES SECTION */
+#properties{padding:64px 64px 100px;background:var(--cream)}
+.props-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;flex-wrap:wrap;gap:20px}
+.section-tag{display:flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.section-tag::after{content:'';flex:0 0 32px;height:1px;background:var(--gold)}
+.section-title{font-family:var(--font-serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;line-height:1.1;letter-spacing:-.01em}
+.section-title em{font-style:italic;color:var(--gold)}
+.prop-count{font-size:.78rem;color:var(--muted);letter-spacing:.05em}
+.prop-count strong{color:var(--gold);font-weight:500}
+
+/* GRID */
+.prop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+/* CARD */
+.prop-card{background:#fff;border-radius:2px;overflow:hidden;cursor:none;transition:transform .4s ease,box-shadow .4s ease;position:relative}
+.prop-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,0.1)}
+.prop-img{height:240px;overflow:hidden;position:relative}
+.prop-img-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4.5rem;transition:transform .6s ease;position:relative}
+.prop-img-inner::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.3) 0%,transparent 50%)}
+.prop-card:hover .prop-img-inner{transform:scale(1.05)}
+
+/* gradient palettes */
+.g1{background:linear-gradient(135deg,#d4c4a8,#b0956c,#8c7450)}
+.g2{background:linear-gradient(135deg,#a8b8c4,#7890a0,#506878)}
+.g3{background:linear-gradient(135deg,#c4b8a0,#a09078,#7c6c58)}
+.g4{background:linear-gradient(135deg,#b8d4c0,#8aaa90,#607868)}
+.g5{background:linear-gradient(135deg,#d4c0b8,#aa9088,#806870)}
+.g6{background:linear-gradient(135deg,#c8d4b8,#a0aa88,#787c60)}
+.g7{background:linear-gradient(135deg,#d4c8a8,#aa9c78,#806c50)}
+.g8{background:linear-gradient(135deg,#b8c4d4,#8898aa,#607080)}
+.g9{background:linear-gradient(135deg,#d0b8c8,#a88898,#806070)}
+.g10{background:linear-gradient(135deg,#c4d4c0,#98aa94,#6c7c68)}
+.g11{background:linear-gradient(135deg,#d4d0b8,#aaa878,#807850)}
+.g12{background:linear-gradient(135deg,#c0b8d4,#9088aa,#686080)}
+
+.prop-badge{position:absolute;top:14px;left:14px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px;border-radius:1px;z-index:2;font-family:var(--font-sans)}
+.badge-exclu{background:var(--bg);color:var(--gold)}
+.badge-new{background:#2c6e49;color:#fff}
+.badge-hot{background:#c0392b;color:#fff}
+.badge-sold{background:var(--muted);color:#fff}
+
+.prop-fav{position:absolute;top:14px;right:14px;width:32px;height:32px;background:rgba(255,255,255,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;cursor:none;transition:transform .2s;z-index:2;border:none}
+.prop-fav:hover{transform:scale(1.2)}
+.prop-fav.liked{color:#e53e3e}
+
+.prop-body{padding:20px 22px 16px}
+.prop-loc{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.prop-name{font-family:var(--font-serif);font-size:1.2rem;font-weight:500;margin-bottom:10px;line-height:1.25;color:var(--text)}
+.prop-specs{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:12px;flex-wrap:wrap}
+.spec{font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:4px}
+.spec strong{color:var(--text);font-weight:500}
+.prop-footer{display:flex;align-items:center;justify-content:space-between}
+.prop-price{font-family:var(--font-serif);font-size:1.3rem;font-weight:600;color:var(--gold)}
+.prop-price small{font-family:var(--font-sans);font-size:.62rem;color:var(--muted);font-weight:300;letter-spacing:.1em;text-transform:uppercase;display:block}
+.prop-detail-btn{background:transparent;border:1px solid var(--gold-border);color:var(--gold);font-family:var(--font-sans);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;padding:8px 14px;border-radius:2px;cursor:none;transition:all .3s}
+.prop-detail-btn:hover{background:var(--gold);color:#fff}
+
+/* ═══ MODAL ═══ */
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(13,11,9,0.85);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .4s ease;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--cream);width:100%;max-width:1040px;max-height:90vh;border-radius:4px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;transform:translateY(30px) scale(.97);transition:transform .4s cubic-bezier(.25,.46,.45,.94);position:relative}
+.modal-overlay.open .modal{transform:translateY(0) scale(1)}
+.modal-close{position:absolute;top:20px;right:20px;z-index:10;width:40px;height:40px;background:rgba(13,11,9,0.6);border:none;border-radius:50%;color:#fff;font-size:1.1rem;cursor:none;display:flex;align-items:center;justify-content:center;transition:background .3s;backdrop-filter:blur(4px)}
+.modal-close:hover{background:var(--gold)}
+
+/* Modal gallery */
+.modal-gallery{position:relative;height:100%;min-height:500px}
+.modal-main-img{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:8rem;position:relative;overflow:hidden}
+.modal-main-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 40%)}
+.modal-thumbnails{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2}
+.thumb{width:48px;height:36px;border-radius:2px;overflow:hidden;cursor:none;border:2px solid transparent;transition:border-color .2s;opacity:.6;transition:opacity .2s}
+.thumb.active{border-color:var(--gold);opacity:1}
+.thumb-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.modal-badge{position:absolute;top:16px;left:16px;z-index:2;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px;border-radius:1px}
+
+/* Modal info */
+.modal-info{overflow-y:auto;padding:40px 36px;display:flex;flex-direction:column;gap:0}
+.modal-tag{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.modal-name{font-family:var(--font-serif);font-size:1.9rem;font-weight:400;line-height:1.1;margin-bottom:6px;color:var(--text)}
+.modal-loc{font-size:.75rem;color:var(--muted);letter-spacing:.1em;margin-bottom:20px;display:flex;align-items:center;gap:6px}
+.modal-price-row{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:20px}
+.modal-price{font-family:var(--font-serif);font-size:2rem;font-weight:600;color:var(--gold)}
+.modal-price-note{font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+/* Specs grid */
+.modal-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.mspec{background:var(--cream2);padding:12px 14px;border-radius:2px;text-align:center}
+.mspec-val{font-family:var(--font-serif);font-size:1.3rem;font-weight:600;color:var(--text);display:block}
+.mspec-lbl{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-top:2px}
+
+/* Features */
+.modal-features-title{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;margin-top:4px}
+.modal-features{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.feat-tag{background:#fff;border:1px solid var(--border);font-size:.72rem;padding:5px 12px;border-radius:100px;color:var(--text);display:flex;align-items:center;gap:6px}
+
+/* Description */
+.modal-desc{font-size:.85rem;color:var(--muted);line-height:1.8;margin-bottom:20px;border-top:1px solid var(--border);padding-top:16px}
+
+/* Contact buttons */
+.modal-actions{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid var(--border)}
+.modal-wa{background:#25d366;color:#fff;border:none;padding:14px;font-family:var(--font-sans);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;cursor:none;border-radius:2px;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.modal-wa:hover{background:#1ab954;transform:translateY(-1px)}
+.modal-call{background:var(--gold);color:#fff;border:none;padding:14px;font-family:var(--font-sans);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;cursor:none;border-radius:2px;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.modal-call:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* ABOUT */
+#about{background:var(--bg);color:var(--text-inv);padding:100px 64px}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1200px;margin:0 auto}
+#about .section-tag{color:var(--gold)}
+#about .section-title{color:var(--text-inv)}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:40px;border:1px solid rgba(255,255,255,0.06)}
+.astat{padding:24px;text-align:center;border:1px solid rgba(255,255,255,0.06)}
+.astat-num{font-family:var(--font-serif);font-size:2.2rem;font-weight:300;color:var(--gold);display:block;line-height:1}
+.astat-lbl{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted-inv);margin-top:4px;display:block}
+.about-img-box{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#2a1f10,#0d0b09);border-radius:2px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.about-img-box::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(184,148,90,0.08) 0%,transparent 60%)}
+.about-cap{position:absolute;bottom:-14px;left:-14px;background:var(--gold);padding:18px 22px;border-radius:2px}
+.about-cap .n{font-family:var(--font-serif);font-size:2rem;font-weight:600;color:#fff;display:block;line-height:1}
+.about-cap .l{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.8);display:block;margin-top:3px}
+
+/* CONTACT */
+#contact{background:var(--cream2);padding:100px 64px}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:1200px;margin:0 auto}
+.contact-links{display:flex;flex-direction:column;gap:12px;margin-top:36px}
+.clink{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--border);border-radius:2px;text-decoration:none;color:var(--text);background:#fff;transition:all .3s;cursor:none}
+.clink:hover{border-color:var(--gold);background:var(--gold-dim);transform:translateX(6px)}
+.clink-ic{width:42px;height:42px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.wa{background:rgba(37,211,102,0.1)}.ig{background:rgba(193,53,132,0.1)}.em{background:var(--gold-dim)}.ph{background:rgba(59,130,246,0.1)}
+.clink-t strong{display:block;font-size:.86rem;margin-bottom:1px;font-weight:500}
+.clink-t span{font-size:.72rem;color:var(--muted)}
+.cform{display:flex;flex-direction:column;gap:13px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.fg input,.fg textarea,.fg select{border:1px solid var(--border);border-radius:2px;padding:12px 15px;font-family:var(--font-sans);font-size:.86rem;color:var(--text);background:#fff;outline:none;transition:border-color .3s;cursor:none;resize:none}
+.fg input:focus,.fg textarea:focus{border-color:var(--gold)}
+.fg textarea{height:110px}
+.csubmit{background:var(--gold);color:#fff;border:none;padding:15px;font-family:var(--font-sans);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;cursor:none;border-radius:2px;transition:all .3s}
+.csubmit:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(184,148,90,0.3)}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid rgba(255,255,255,0.05);padding:48px 64px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo{color:var(--text-inv);font-size:1.1rem}
+.footer-brand p{color:var(--muted-inv);font-size:.8rem;margin-top:12px;line-height:1.8;max-width:240px}
+.fc h4{font-family:var(--font-serif);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.fc a{display:block;color:var(--muted-inv);font-size:.8rem;text-decoration:none;margin-bottom:9px;transition:color .3s;cursor:none}
+.fc a:hover{color:var(--text-inv)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.05);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-bottom p{color:var(--muted-inv);font-size:.72rem}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  nav{padding:18px 24px}nav.scrolled{padding:14px 24px}
+  .nav-links,.nav-btn{display:none}.hamburger{display:flex}
+  #home{padding:0 24px 80px}.hero-scroll-ind{right:24px}
+  .search-bar{flex-direction:column;padding:20px 24px;gap:16px}
+  .sf{border-right:none;border-bottom:1px solid var(--border);padding:0 0 12px}
+  .search-go{width:100%;margin-left:0}
+  .filter-tabs{padding:0 24px;overflow-x:auto}
+  #properties{padding:48px 24px 80px}
+  .prop-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .modal{grid-template-columns:1fr;max-height:95vh}
+  .modal-gallery{min-height:280px;height:280px}
+  .about-inner,.contact-inner{grid-template-columns:1fr;gap:48px}
+  .about-img-box{display:none}
+  footer{padding:40px 24px}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  #about,#contact{padding:72px 24px}
+}
+@media(max-width:600px){
+  .prop-grid{grid-template-columns:1fr}
+  .modal-specs{grid-template-columns:repeat(3,1fr)}
+  .frow{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#home" onclick="closeMob()">Accueil</a>
+  <a href="#properties" onclick="closeMob()">Propriétés</a>
+  <a href="#about" onclick="closeMob()">À propos</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="logo">PRESTIGE <span>REALTY</span></a>
+  <ul class="nav-links">
+    <li><a href="#properties">Propriétés</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Visite gratuite</button>
+  <button class="hamburger" id="hbg" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-scene"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="eline"></span> Immobilier Luxe · Maroc <span class="eline"></span></div>
+    <h1 class="hero-title">Votre villa<br>de <em>rêve</em><br>vous attend.</h1>
+    <p class="hero-sub">12 propriétés d'exception sélectionnées par nos experts — villas, maisons et riads au Maroc.</p>
+    <div class="hero-actions">
+      <button class="btn-gold" onclick="document.getElementById('properties').scrollIntoView({behavior:'smooth'})">Voir les 12 propriétés</button>
+      <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Nous contacter</button>
+    </div>
+  </div>
+  <div class="hero-scroll-ind"><div class="sv"></div> Défiler</div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-bar">
+  <div class="sf"><span class="sf-lbl">Type de bien</span>
+    <select id="fType"><option value="">Tous</option><option>Villa</option><option>Maison</option><option>Riad</option><option>Domaine</option></select></div>
+  <div class="sf"><span class="sf-lbl">Ville</span>
+    <select id="fCity"><option value="">Toutes</option><option>Casablanca</option><option>Marrakech</option><option>Rabat</option><option>Tanger</option><option>Agadir</option></select></div>
+  <div class="sf"><span class="sf-lbl">Budget max</span>
+    <select id="fBudget"><option value="">Tout budget</option><option value="3000000">Jusqu'à 3M MAD</option><option value="6000000">Jusqu'à 6M MAD</option><option value="10000000">Jusqu'à 10M MAD</option><option value="99999999">+ 10M MAD</option></select></div>
+  <div class="sf"><span class="sf-lbl">Chambres min</span>
+    <select id="fRooms"><option value="0">Toutes</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option></select></div>
+  <button class="search-go" onclick="applyFilter()">🔍 Rechercher</button>
+</div>
+
+<!-- FILTER TABS -->
+<div class="filter-tabs">
+  <button class="ftab active" onclick="filterTab(this,'')">Tous</button>
+  <button class="ftab" onclick="filterTab(this,'Villa')">Villas</button>
+  <button class="ftab" onclick="filterTab(this,'Maison')">Maisons</button>
+  <button class="ftab" onclick="filterTab(this,'Riad')">Riads</button>
+  <button class="ftab" onclick="filterTab(this,'Domaine')">Domaines</button>
+</div>
+
+<!-- PROPERTIES -->
+<section id="properties">
+  <div class="props-header reveal">
+    <div>
+      <div class="section-tag">Nos propriétés</div>
+      <h2 class="section-title">Sélection <em>exclusive</em></h2>
+    </div>
+    <p class="prop-count">Affichage : <strong id="countDisplay">12</strong> propriétés</p>
+  </div>
+  <div class="prop-grid" id="propGrid"></div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-gallery">
+      <div class="modal-main-img" id="mImg"></div>
+      <div class="modal-thumbnails" id="mThumbs"></div>
+      <div class="modal-badge" id="mBadge"></div>
+    </div>
+    <div class="modal-info" id="mInfo"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="reveal">
+      <div class="section-tag">Notre histoire</div>
+      <h2 class="section-title" style="color:var(--text-inv)">20 ans au service de l'<em>excellence</em> immobilière.</h2>
+      <p style="color:var(--muted-inv);font-size:.88rem;max-width:440px;margin-top:12px">Fondée sur une passion pour l'architecture, PRESTIGE REALTY est la référence pour l'immobilier de luxe au Maroc. Notre équipe vous accompagne à chaque étape avec discrétion et expertise.</p>
+      <div class="about-stats">
+        <div class="astat"><span class="astat-num" data-target="850">0</span><span class="astat-lbl">Biens vendus</span></div>
+        <div class="astat"><span class="astat-num" data-target="20">0</span><span class="astat-lbl">Ans d'expertise</span></div>
+        <div class="astat"><span class="astat-num" data-target="5">0</span><span class="astat-lbl">Villes</span></div>
+        <div class="astat"><span class="astat-num" data-target="98">0</span><span class="astat-lbl">% satisfaits</span></div>
+      </div>
+    </div>
+    <div class="about-img-box reveal">
+      <svg width="260" height="340" viewBox="0 0 260 340" fill="none">
+        <path d="M130 20 L240 90 L240 310 L20 310 L20 90 Z" stroke="rgba(184,148,90,0.35)" stroke-width="1.5" fill="none"/>
+        <path d="M90 310 L90 200 L170 200 L170 310" stroke="rgba(184,148,90,0.25)" stroke-width="1.5" fill="none"/>
+        <rect x="40" y="190" width="44" height="60" stroke="rgba(184,148,90,0.2)" stroke-width="1" fill="none"/>
+        <rect x="176" y="190" width="44" height="60" stroke="rgba(184,148,90,0.2)" stroke-width="1" fill="none"/>
+        <line x1="130" y1="20" x2="130" y2="200" stroke="rgba(184,148,90,0.15)" stroke-width="1"/>
+        <circle cx="130" cy="20" r="5" fill="var(--gold)" opacity=".5"/>
+        <line x1="20" y1="240" x2="240" y2="240" stroke="rgba(184,148,90,0.1)" stroke-width="1"/>
+      </svg>
+      <div class="about-cap"><span class="n">N°1</span><span class="l">Luxe Maroc</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-tag">Nous contacter</div>
+      <h2 class="section-title">Parlons de votre<br><em>projet.</em></h2>
+      <p style="color:var(--muted);font-size:.88rem;max-width:380px;margin-top:10px">Notre équipe répond 7j/7 pour organiser des visites et vous conseiller.</p>
+      <div class="contact-links">
+        <a href="https://wa.me/212600000000" target="_blank" class="clink">
+          <div class="clink-ic wa">💬</div>
+          <div class="clink-t"><strong>WhatsApp</strong><span>+212 6 00 00 00 00</span></div>
+        </a>
+        <a href="https://instagram.com/prestigerealty.ma" target="_blank" class="clink">
+          <div class="clink-ic ig">📸</div>
+          <div class="clink-t"><strong>Instagram</strong><span>@prestigerealty.ma</span></div>
+        </a>
+        <a href="tel:+212500000000" class="clink">
+          <div class="clink-ic ph">📞</div>
+          <div class="clink-t"><strong>Téléphone</strong><span>+212 5 00 00 00 00</span></div>
+        </a>
+        <a href="mailto:contact@prestigerealty.ma" class="clink">
+          <div class="clink-ic em">✉️</div>
+          <div class="clink-t"><strong>Email</strong><span>contact@prestigerealty.ma</span></div>
+        </a>
+      </div>
+    </div>
+    <div class="cform reveal">
+      <div class="frow">
+        <div class="fg"><label>Prénom</label><input type="text" placeholder="Mohammed"/></div>
+        <div class="fg"><label>Nom</label><input type="text" placeholder="El Fassi"/></div>
+      </div>
+      <div class="fg"><label>Téléphone</label><input type="tel" placeholder="+212 6 00 00 00 00"/></div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="vous@email.com"/></div>
+      <div class="fg"><label>Je souhaite</label>
+        <select><option>Acheter une propriété</option><option>Vendre mon bien</option><option>Estimation gratuite</option><option>Gestion locative</option></select></div>
+      <div class="fg"><label>Message</label><textarea placeholder="Décrivez votre projet (budget, superficie, ville préférée...)"></textarea></div>
+      <button class="csubmit" onclick="submitForm(this)">Envoyer ma demande →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="logo">PRESTIGE <span>REALTY</span></a>
+      <p>Votre partenaire de confiance pour l'immobilier de prestige au Maroc depuis 2005.</p>
+    </div>
+    <div class="fc"><h4>Propriétés</h4><a href="#properties">Villas</a><a href="#properties">Maisons</a><a href="#properties">Riads</a><a href="#properties">Domaines</a></div>
+    <div class="fc"><h4>Villes</h4><a href="#contact">Casablanca</a><a href="#contact">Marrakech</a><a href="#contact">Rabat</a><a href="#contact">Tanger</a><a href="#contact">Agadir</a></div>
+    <div class="fc"><h4>Agence</h4><a href="#about">À propos</a><a href="#contact">Contact</a><a href="#contact">Estimation</a><a href="#contact">Visites</a></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 PRESTIGE REALTY · Agence immobilière agréée · Maroc</p>
+    <p>Tous droits réservés</p>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════
+   DATA — 12 properties
+═══════════════════════════════════════ */
+const properties = [
+  {
+    id:1, type:'Villa', badge:'exclu', badgeLabel:'Exclusif',
+    name:'Villa Contemporaine avec Piscine', city:'Casablanca', quarter:'Californie',
+    price:6500000, rooms:5, baths:4, surface:480, terrain:800,
+    emoji:'🏡', gradient:'g1',
+    features:['Piscine privée','Jardin paysager','Domotique','Garage 3 voitures','Cuisine équipée','Terrasse panoramique','Salle de sport','Cave à vins'],
+    desc:'Superbe villa contemporaine nichée dans le quartier prisé de Californie. Architecture moderne, finitions haut de gamme et piscine à débordement. Idéale pour une famille exigeante recherchant confort et prestige au cœur de Casablanca.',
+    gallery:['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1576610616656-d3aa5d1f4534?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1590080876-c4d6b62e0b53?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1000&h=700&fit=crop']
+  },
+  {
+    id:2, type:'Riad', badge:'new', badgeLabel:'Nouveau',
+    name:'Riad Luxe Vue Atlas', city:'Marrakech', quarter:'Palmeraie',
+    price:9200000, rooms:6, baths:5, surface:620, terrain:1200,
+    emoji:'🏘', gradient:'g2',
+    features:['Vue Atlas','Hammam privé','Patio central','Personnel inclus','Piscine chauffée','Climatisation centrale','Wi-Fi haut débit','Sécurité 24h'],
+    desc:'Riad d\'exception au cœur de la Palmeraie de Marrakech. Ce joyau architectural offre une vue imprenable sur l\'Atlas et bénéficie d\'aménagements luxueux alliant authenticité marocaine et confort moderne.',
+    gallery:['https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1512028891312-f52e26e0b840?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687644-c6a1f9c88d05?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1570129477492-45d003a9a0d0?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1552694694-b6f5e7d9d3bb?w=1000&h=700&fit=crop']
+  },
+  {
+    id:3, type:'Maison', badge:'', badgeLabel:'Coup de cœur',
+    name:'Maison Architecte Prestige', city:'Rabat', quarter:'Souissi',
+    price:4800000, rooms:4, baths:3, surface:320, terrain:600,
+    emoji:'🏠', gradient:'g3',
+    features:['Design architecte','Jardin privatif','Double salon','Bureau','Cellier','Terrasse couverte','Alarme'],
+    desc:'Maison conçue par un architecte renommé dans le quartier résidentiel de Souissi. Plans ouverts, lumière naturelle abondante et matériaux nobles pour une vie familiale dans un écrin de verdure.',
+    gallery:['https://images.unsplash.com/photo-1570129477492-45d003a9a0d0?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1552694694-b6f5e7d9d3bb?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687644-c6a1f9c88d05?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&h=700&fit=crop']
+  },
+  {
+    id:4, type:'Villa', badge:'hot', badgeLabel:'Coup de cœur',
+    name:'Villa Bord de Mer', city:'Casablanca', quarter:'Ain Diab',
+    price:15000000, rooms:7, baths:6, surface:750, terrain:1500,
+    emoji:'🏰', gradient:'g4',
+    features:['Vue mer directe','Piscine infinity','Ascenseur','Home cinéma','Salle de fête','Garage 5 voitures','Terrasse 200m²','Jacuzzi'],
+    desc:'Villa d\'exception en bord de mer à Ain Diab, le quartier le plus prisé de Casablanca. Panorama sur l\'Atlantique, architecture majestueuse et prestations 5 étoiles pour un art de vivre incomparable.',
+    gallery:['https://images.unsplash.com/photo-1600585154313-ad0e4e4d9bf8?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1576610616656-d3aa5d1f4534?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1552694694-b6f5e7d9d3bb?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1570129477492-45d003a9a0d0?w=1000&h=700&fit=crop']
+  },
+  {
+    id:5, type:'Villa', badge:'new', badgeLabel:'Nouveau',
+    name:'Villa Panorama Détroit', city:'Tanger', quarter:'Tanger City',
+    price:7300000, rooms:5, baths:4, surface:400, terrain:700,
+    emoji:'🏡', gradient:'g5',
+    features:['Vue détroit','Piscine chauffée','Jardin méditerranéen','Cuisine ouverte','Dressing','Pergola','Parking 2 voitures'],
+    desc:'Magnifique villa avec vue sur le Détroit de Gibraltar depuis les hauteurs de Tanger. Lumières du soir sur l\'Espagne, brise marine permanente et cadre de vie idyllique pour les amoureux de la nature.',
+    gallery:['https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1576610616656-d3aa5d1f4534?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1552694694-b6f5e7d9d3bb?w=1000&h=700&fit=crop']
+  },
+  {
+    id:6, type:'Domaine', badge:'', badgeLabel:'',
+    name:"Domaine avec Oliviers", city:'Marrakech', quarter:'Route Ourika',
+    price:22000000, rooms:8, baths:7, surface:900, terrain:5000,
+    emoji:'🏡', gradient:'g6',
+    features:["Oliveraie 5000m²","3 piscines","Gîte indépendant","Écurie","Salle de réception","Personnel","Producteur d'huile d'olive","Héliport"],
+    desc:"Domaine agricole d'exception aux portes de Marrakech, sur la route d'Ourika. Ce bien rare associe résidence principale de grand luxe, gîte indépendant et oliveraie productive, pour un investissement alliant prestige et rentabilité.",
+    gallery:['https://images.unsplash.com/photo-1600585154313-ad0e4e4d9bf8?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687644-c6a1f9c88d05?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1570129477492-45d003a9a0d0?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1552694694-b6f5e7d9d3bb?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&h=700&fit=crop']
+  },
+  {
+    id:7, type:'Villa', badge:'exclu', badgeLabel:'Exclusif',
+    name:'Villa Neo-Andalouse', city:'Marrakech', quarter:'Hivernage',
+    price:11500000, rooms:6, baths:5, surface:580, terrain:1100,
+    emoji:'🕌', gradient:'g7',
+    features:['Architecture andalouse','Fontaines intérieures','Hammam','Patio fleuri','Cave à vins','Sécurité 24h','Wi-Fi premium','Piscine'],
+    desc:'Chef-d\'œuvre architectural inspiré de l\'Andalousie médiévale, situé dans le quartier huppé de l\'Hivernage. Arches travaillées, zellige artisanal et jardins parfumés composent un décor unique, à quelques minutes de la Médina.',
+    gallery:['https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1552694694-b6f5e7d9d3bb?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1570129477492-45d003a9a0d0?w=1000&h=700&fit=crop']
+  },
+  {
+    id:8, type:'Maison', badge:'new', badgeLabel:'Nouveau',
+    name:'Maison Balnéaire Vue Mer', city:'Agadir', quarter:'Founty',
+    price:3900000, rooms:4, baths:3, surface:260, terrain:450,
+    emoji:'🏖', gradient:'g8',
+    features:['Vue mer','Terrasse panoramique','Plage à 200m','Piscine commune','Parking','Climatisation','Cuisine américaine'],
+    desc:'Maison balnéaire lumineuse à 200m de la plage d\'Agadir. Vue dégagée sur l\'Atlantique depuis la terrasse. Idéale comme résidence secondaire ou investissement locatif à haut rendement dans une ville en pleine expansion.',
+    gallery:['https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1576610616656-d3aa5d1f4534?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1000&h=700&fit=crop']
+  },
+  {
+    id:9, type:'Villa', badge:'', badgeLabel:'',
+    name:'Villa Golf & Spa', city:'Marrakech', quarter:'Amelkis',
+    price:8800000, rooms:5, baths:4, surface:520, terrain:950,
+    emoji:'⛳', gradient:'g9',
+    features:['Vue golf 18 trous','Spa privé','Piscine chauffée','Salle de sport','Club-house accès','Double garage','Cuisine de chef','Domotique'],
+    desc:'Villa premium avec accès direct au golf d\'Amelkis, l\'un des plus beaux parcours du Maroc. Spa intégré, piscine chauffée et finitions de luxe pour une retraite dorée entre sport et sérénité au cœur du désert rose.',
+    gallery:['https://images.unsplash.com/photo-1570129477492-45d003a9a0d0?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687644-c6a1f9c88d05?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600583468118-997fee142d67?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1512028891312-f52e26e0b840?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1552694694-b6f5e7d9d3bb?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&h=700&fit=crop']
+  },
+  {
+    id:10, type:'Villa', badge:'hot', badgeLabel:'Coup de cœur',
+    name:'Villa Minimaliste Design', city:'Casablanca', quarter:'Anfa',
+    price:13200000, rooms:6, baths:5, surface:650, terrain:1200,
+    emoji:'🏗', gradient:'g10',
+    features:['Architecture signée','Piscine design','Domotique complète','Salle cinéma','Cave','Toit-terrasse','Garage 4 voitures','Ascenseur'],
+    desc:'Villa contemporaine signée par un architecte de renom international, implantée dans le quartier d\'Anfa. Lignes pures, béton apparent noble, immenses baies vitrées et intérieur épuré créent une œuvre d\'art habitée.',
+    gallery:['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1552694694-b6f5e7d9d3bb?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1576610616656-d3aa5d1f4534?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1570129477492-45d003a9a0d0?w=1000&h=700&fit=crop']
+  },
+  {
+    id:11, type:'Riad', badge:'exclu', badgeLabel:'Exclusif',
+    name:'Riad Historique Médina', city:'Marrakech', quarter:'Médina',
+    price:5600000, rooms:7, baths:6, surface:480, terrain:480,
+    emoji:'🕌', gradient:'g11',
+    features:['Classé patrimoine','Zellige artisanal','3 suites','Terrasse','Restaurant privatisable','Puits original','Jacuzzi','Wi-Fi'],
+    desc:'Riad authentique du 18ème siècle, entièrement restauré par des artisans marocains dans le respect des techniques ancestrales. Situé à 5 min à pied de la place Jemaa el-Fna, ce bijou patrimonial est aussi rentable en location de prestige.',
+    gallery:['https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1552694694-b6f5e7d9d3bb?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687644-c6a1f9c88d05?w=1000&h=700&fit=crop']
+  },
+  {
+    id:12, type:'Maison', badge:'new', badgeLabel:'Nouveau',
+    name:'Villa Haut Standing Souissi', city:'Rabat', quarter:'Hay Riad',
+    price:5100000, rooms:5, baths:4, surface:380, terrain:700,
+    emoji:'🏡', gradient:'g12',
+    features:['Quartier sécurisé','Piscine','Jardin arboré','Double salon','Cuisine équipée','Buanderie','Chambre personnel','Parking couvert'],
+    desc:'Belle villa familiale dans la résidence sécurisée de Hay Riad à Rabat. Environnement calme et verdoyant, proche des ambassades et des grandes écoles. Parfaite pour une famille expatriée ou diplomate recherchant sécurité et confort.',
+    gallery:['https://images.unsplash.com/photo-1570129477492-45d003a9a0d0?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687644-c6a1f9c88d05?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1552694694-b6f5e7d9d3bb?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&h=700&fit=crop','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&h=700&fit=crop']
+  }
+];
+
+/* ═══ RENDER CARDS ═══ */
+let activeFilter = '';
+
+function renderCards(list) {
+  const grid = document.getElementById('propGrid');
+  document.getElementById('countDisplay').textContent = list.length;
+  if (list.length === 0) {
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0;font-size:.9rem">Aucune propriété ne correspond à vos critères. <a href="#" onclick="resetFilter()" style="color:var(--gold)">Réinitialiser les filtres</a></p>';
+    return;
+  }
+  grid.innerHTML = list.map((p,i) => `
+    <div class="prop-card reveal" style="animation-delay:${i*0.06}s" data-type="${p.type}" data-city="${p.city}" data-price="${p.price}" data-rooms="${p.rooms}">
+      <div class="prop-img">
+        <div class="prop-img-inner ${p.gradient}"><img src="${p.gallery[0]}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;position:relative;z-index:1"/></div>
+        ${p.badgeLabel ? `<span class="prop-badge badge-${p.badge}">${p.badgeLabel}</span>` : ''}
+        <button class="prop-fav" onclick="toggleFav(this,event)" aria-label="Favori">♡</button>
+      </div>
+      <div class="prop-body">
+        <div class="prop-loc">📍 ${p.quarter}, ${p.city}</div>
+        <div class="prop-name">${p.name}</div>
+        <div class="prop-specs">
+          <span class="spec">🛏 <strong>${p.rooms}</strong> ch.</span>
+          <span class="spec">🚿 <strong>${p.baths}</strong> sdb</span>
+          <span class="spec">📐 <strong>${p.surface}</strong> m²</span>
+          <span class="spec">🌿 <strong>${p.terrain}</strong> m²</span>
+        </div>
+        <div class="prop-footer">
+          <div class="prop-price">${formatPrice(p.price)} <small>MAD · Vente</small></div>
+          <button class="prop-detail-btn" onclick="openModal(${p.id})">Voir détails →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Re-observe reveals
+  grid.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+}
+
+function formatPrice(n) {
+  if (n >= 1000000) return (n/1000000).toFixed(1).replace('.0','') + 'M';
+  return (n/1000).toFixed(0) + 'K';
+}
+
+/* ═══ FILTERS ═══ */
+function filterTab(btn, type) {
+  document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = type;
+  applyFilter();
+}
+
+function applyFilter() {
+  const type = activeFilter || document.getElementById('fType').value;
+  const city = document.getElementById('fCity').value;
+  const budget = +document.getElementById('fBudget').value || Infinity;
+  const rooms = +document.getElementById('fRooms').value || 0;
+  const filtered = properties.filter(p =>
+    (!type || p.type === type) &&
+    (!city || p.city === city) &&
+    (p.price <= budget) &&
+    (p.rooms >= rooms)
+  );
+  renderCards(filtered);
+}
+
+function resetFilter() {
+  ['fType','fCity','fBudget','fRooms'].forEach(id => document.getElementById(id).value = '');
+  activeFilter = '';
+  document.querySelectorAll('.ftab').forEach((b,i) => b.classList.toggle('active', i===0));
+  renderCards(properties);
+  return false;
+}
+
+/* ═══ MODAL ═══ */
+let currentImgIdx = 0;
+let currentProp = null;
+
+function openModal(id) {
+  const p = properties.find(x => x.id === id);
+  currentProp = p;
+  currentImgIdx = 0;
+
+  // Gallery
+  document.getElementById('mImg').className = `modal-main-img ${p.gradient}`;
+  document.getElementById('mImg').innerHTML = `<img src="${p.gallery[0]}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;position:relative;z-index:1"/>`;
+
+  // Thumbnails
+  document.getElementById('mThumbs').innerHTML = p.gallery.map((url,i) => `
+    <div class="thumb ${i===0?'active':''}" onclick="switchImg(${i})" style="opacity:${i===0?1:.55}">
+      <div class="thumb-inner"><img src="${url}" alt="Photo ${i+1}" style="width:100%;height:100%;object-fit:cover"/></div>
+    </div>`).join('');
+
+  // Badge
+  const badge = document.getElementById('mBadge');
+  badge.className = `modal-badge badge-${p.badge}`;
+  badge.textContent = p.badgeLabel;
+  badge.style.display = p.badgeLabel ? 'block' : 'none';
+
+  // Info
+  document.getElementById('mInfo').innerHTML = `
+    <div class="modal-tag">📍 ${p.quarter}, ${p.city} · ${p.type}</div>
+    <h2 class="modal-name">${p.name}</h2>
+    <div class="modal-loc">📌 ${p.quarter} · ${p.city} · Maroc</div>
+    <div class="modal-price-row">
+      <div class="modal-price">${(p.price/1000000).toFixed(1).replace('.0','')} 000 000 MAD</div>
+      <div class="modal-price-note">Prix de vente</div>
+    </div>
+    <div class="modal-specs">
+      <div class="mspec"><span class="mspec-val">${p.rooms}</span><span class="mspec-lbl">Chambres</span></div>
+      <div class="mspec"><span class="mspec-val">${p.baths}</span><span class="mspec-lbl">Salles de bain</span></div>
+      <div class="mspec"><span class="mspec-val">${p.surface}</span><span class="mspec-lbl">m² habitable</span></div>
+      <div class="mspec"><span class="mspec-val">${p.terrain}</span><span class="mspec-lbl">m² terrain</span></div>
+      <div class="mspec"><span class="mspec-val">${p.rooms+p.baths+2}</span><span class="mspec-lbl">Total pièces</span></div>
+      <div class="mspec"><span class="mspec-val">${Math.round(p.price/p.surface/1000)}K</span><span class="mspec-lbl">MAD/m²</span></div>
+    </div>
+    <p class="modal-features-title">Équipements & prestations</p>
+    <div class="modal-features">${p.features.map(f=>`<span class="feat-tag">✓ ${f}</span>`).join('')}</div>
+    <p class="modal-desc">${p.desc}</p>
+    <div class="modal-actions">
+      <a href="https://wa.me/212600000000?text=Bonjour, je suis intéressé par : ${encodeURIComponent(p.name)} à ${p.city}" target="_blank" class="modal-wa">💬 Contacter sur WhatsApp</a>
+      <a href="tel:+212600000000" class="modal-call">📞 Appeler pour une visite</a>
+    </div>`;
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function switchImg(i) {
+  currentImgIdx = i;
+  const p = currentProp;
+  document.getElementById('mImg').innerHTML = `<img src="${p.gallery[i]}" alt="Photo ${i+1}" style="width:100%;height:100%;object-fit:cover;position:relative;z-index:1"/>`;
+  document.querySelectorAll('.thumb').forEach((t,j) => {
+    t.classList.toggle('active', j===i);
+    t.style.opacity = j===i ? 1 : .55;
+  });
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ═══ CURSOR ═══ */
+const cur = document.getElementById('cur'), curR = document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function animR(){ rx+=(mx-rx)*.1; ry+=(my-ry)*.1; curR.style.left=rx+'px'; curR.style.top=ry+'px'; requestAnimationFrame(animR); })();
+
+/* ═══ NAV ═══ */
+window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('scrolled', scrollY > 80));
+
+/* ═══ MOBILE ═══ */
+function toggleMob(){ document.getElementById('mobMenu').classList.toggle('open'); }
+function closeMob(){ document.getElementById('mobMenu').classList.remove('open'); }
+
+/* ═══ REVEAL ═══ */
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealIO.unobserve(e.target); } });
+}, { threshold: .1 });
+
+/* ═══ COUNTERS ═══ */
+const cntIO = new IntersectionObserver(entries => {
+  if (!entries[0].isIntersecting) return;
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const t = +el.dataset.target;
+    let n = 0;
+    const tm = setInterval(() => {
+      n = Math.min(n + t/60, t);
+      el.textContent = Math.floor(n) + (t===98?'%': t===5?'+':'');
+      if (n >= t) clearInterval(tm);
+    }, 25);
+  });
+  cntIO.disconnect();
+}, { threshold: .4 });
+const as = document.querySelector('.about-stats');
+if (as) cntIO.observe(as);
+
+/* ═══ FAV ═══ */
+function toggleFav(btn, e) {
+  e.stopPropagation();
+  const liked = btn.classList.toggle('liked');
+  btn.textContent = liked ? '♥' : '♡';
+}
+
+/* ═══ FORM ═══ */
+function submitForm(btn) {
+  btn.textContent = '✓ Message envoyé — nous vous recontactons bientôt !';
+  btn.style.background = '#2c6e49';
+  setTimeout(() => { btn.textContent = 'Envoyer ma demande →'; btn.style.background = ''; }, 4000);
+}
+
+/* ═══ INIT ═══ */
+renderCards(properties);
+document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+</script>
+</body>
+</html>
